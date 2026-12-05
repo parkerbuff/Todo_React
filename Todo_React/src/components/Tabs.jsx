@@ -1,5 +1,20 @@
-export function Tabs() {
+export function Tabs(props) {
+    const {tasks} = props
+
+    const tabs = ['All', 'Open', 'Completed']
     return (
-        <nav></nav>
+        <nav className="tab-container">
+            {tabs.map((tab, tabIndex) => {
+                const numTasks = tab === 'All' ?
+                    tasks.length : tab === 'Open' ?
+                    tasks.filter(task => task.complete).length :
+                    tasks.filter(task => !task.complete).length
+                return (
+                    <button key={tabIndex} className="tab-button">
+                        <h4>{tab} <span>({numTasks})</span></h4>
+                    </button>
+                )
+            })}
+        </nav>
     )
 }
