@@ -1,20 +1,21 @@
 import { TodoCard } from "./TodoCard";
 
 export function TodoList(props) {
-    const {tasks} = props
-    const tab = 'Open';
-    const filterTaskList = tab === 'All' ?
-        tasks : tab === 'Completed' ?
+    const {tasks, currentTab, DeleteTask, CompleteTask} = props
+    const filterTaskList = currentTab === 'All' ?
+        tasks : currentTab === 'Completed' ?
         tasks.filter(task => task.complete) :
         tasks.filter(task => !task.complete)
 
     return (
         <>
-            {filterTaskList.map((task, taskIndex) => {
+            {filterTaskList.map(task => {
                 return (
                     <TodoCard 
-                        key={taskIndex}
-                        task={task}>
+                        key={task.id}
+                        task={task}
+                        DeleteTask={DeleteTask}
+                        CompleteTask={CompleteTask}>
                     </TodoCard>
                 )
             })}
