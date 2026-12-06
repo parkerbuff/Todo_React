@@ -1,6 +1,8 @@
 export function Header(props) {
     const {tasks} = props
-    const tasksLength = tasks.length
+    const tasksLength = tasks.filter(task => {
+        return task.complete === false;
+    }).length;
 
     const isTasksPlural = tasks.length !== 1;
     const taskOrTasks = isTasksPlural ? 'tasks' : 'task';

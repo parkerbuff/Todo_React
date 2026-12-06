@@ -3,6 +3,7 @@ import { Tabs } from "./components/Tabs"
 import { TodoInput } from "./components/TodoInput"
 import { TodoList } from "./components/TodoList"
 import { useState } from 'react' 
+import { useEffect } from "react"
 
 function App() {
 
@@ -13,12 +14,14 @@ function App() {
   function AddTask(newTask) {
     const newTaskList = [...tasks, {id: crypto.randomUUID(), task: newTask, complete: false}];
     setTasks(newTaskList);
+    SaveData(newTaskList);
   }
 
   function CompleteTask(id) {
     const newTaskList = tasks.map((task) => (
       task.id === id ? {...task, complete: true} : task));
     setTasks(newTaskList);
+    SaveData(newTaskList);
   }
 
   function DeleteTask(id) {
@@ -26,7 +29,19 @@ function App() {
       return task.id !== id;
     });
     setTasks(newTaskList);
+    SaveData(newTaskList);
   }
+
+  function SaveData(newTaskList) {
+    localStorage.setItem('todo-app', JSON.stringify({tasks: newTaskList}));
+  }
+
+  useEffect(() => {
+    if (!localStorage || !localStorage.getItem('todo-app'))
+      return;
+    const db = JSON.parse(localStorage.getItem('todo-app'));
+    setTasks(db.tasks);
+  }, [])
 
   return (
     <>
