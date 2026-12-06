@@ -4,7 +4,7 @@ export function Header(props) {
         return task.complete === false;
     }).length;
 
-    const isTasksPlural = tasks.length !== 1;
+    const isTasksPlural = tasksLength !== 1;
     const taskOrTasks = isTasksPlural ? 'tasks' : 'task';
     return (
         <header>
